@@ -2,25 +2,67 @@
 icon: lucide/rocket
 ---
 
-# Get started
+# Zensical POC Documentation
 
-For full documentation visit [zensical.org](https://zensical.org/docs/).
+Welcome to the **Zensical Proof of Concept** documentation site. This POC demonstrates how Zensical satisfies common documentation requirements.
 
-## Commands
+## Overview
 
-* [`zensical new`][new] - Create a new project
-* [`zensical serve`][serve] - Start local web server
-* [`zensical build`][build] - Build your site
+This documentation is built with **Docs-as-Code** using Markdown. All content is version-controlled and built via CI/CD.
 
-  [new]: https://zensical.org/docs/usage/new/
-  [serve]: https://zensical.org/docs/usage/preview/
-  [build]: https://zensical.org/docs/usage/build/
+### Key Features Demonstrated
 
-## Examples
+- **Docs-as-Code** — Markdown files in `docs/`
+- **Syntax highlighting** — Code blocks with language-specific coloring
+- **Line numbers** — Optional line numbering in code snippets
+- **Copy button** — One-click copy for code blocks
+- **Code annotations** — Clickable markers that reveal inline explanations
+- **Search** — Built-in full-text search (use the search bar above)
+- **Table of Contents** — Auto-generated TOC with linkable headers
+- **Responsive design** — Works on mobile and desktop
+- **Accessibility** — Semantic HTML, keyboard navigation, theme support
+- **Content tabs** — Tabbed code blocks for multi-language examples
+- **Admonitions** — Note, warning, tip, and collapsible blocks
+- **Mermaid diagrams** — Sequence, class, and flowchart diagrams
+
+## Quick Links
+
+| Page | Description |
+|------|-------------|
+| [Getting Started](getting-started.md) | Installation and local development |
+| [Code Examples](code-examples.md) | Java, YAML, Bash examples and Mermaid diagrams |
+| [Accessibility](accessibility.md) | Accessibility configuration and tips |
+| [Markdown in 5min](markdown.md) | Quick Markdown syntax reference |
+
+## Architecture
+
+The following diagram shows the documentation build pipeline:
+
+``` mermaid
+flowchart LR
+    subgraph Source
+        MD[Markdown Files]
+        TOML[zensical.toml]
+    end
+
+    subgraph Build
+        Zensical[Zensical Build]
+    end
+
+    subgraph Output
+        HTML[Static HTML Site]
+        Site[GitHub Pages]
+    end
+
+    MD --> Zensical
+    TOML --> Zensical
+    Zensical --> HTML
+    HTML --> Site
+```
+
+## Feature Showcase
 
 ### Admonitions
-
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/)
 
 !!! note
 
@@ -30,18 +72,14 @@ For full documentation visit [zensical.org](https://zensical.org/docs/).
 
     This is a **warning** admonition. Be careful!
 
-### Details
-
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/#collapsible-blocks)
+### Collapsible Details
 
 ??? info "Click to expand for more info"
 
     This content is hidden until you click to expand it.
     Great for FAQs or long explanations.
 
-## Code Blocks
-
-> Go to [documentation](https://zensical.org/docs/authoring/code-blocks/)
+### Code Annotations
 
 ``` python hl_lines="2" title="Code blocks"
 def greet(name):
@@ -50,15 +88,12 @@ def greet(name):
 greet("Python")
 ```
 
-1.  > Go to [documentation](https://zensical.org/docs/authoring/code-blocks/#code-annotations)
-
-    Code annotations allow to attach notes to lines of code.
+1. Code annotations allow to attach notes to lines of code.
+   See the [documentation](https://zensical.org/docs/authoring/code-blocks/#code-annotations).
 
 Code can also be highlighted inline: `#!python print("Hello, Python!")`.
 
-## Content tabs
-
-> Go to [documentation](https://zensical.org/docs/authoring/content-tabs/)
+### Content Tabs
 
 === "Python"
 
@@ -72,33 +107,7 @@ Code can also be highlighted inline: `#!python print("Hello, Python!")`.
     println!("Hello from Rust!");
     ```
 
-## Diagrams
-
-> Go to [documentation](https://zensical.org/docs/authoring/diagrams/)
-
-``` mermaid
-graph LR
-  A[Start] --> B{Error?};
-  B -->|Yes| C[Hmm...];
-  C --> D[Debug];
-  D --> B;
-  B ---->|No| E[Yay!];
-```
-
-## Footnotes
-
-> Go to [documentation](https://zensical.org/docs/authoring/footnotes/)
-
-Here's a sentence with a footnote.[^1]
-
-Hover it, to see a tooltip.
-
-[^1]: This is the footnote.
-
-
-## Formatting
-
-> Go to [documentation](https://zensical.org/docs/authoring/formatting/)
+### Formatting
 
 - ==This was marked (highlight)==
 - ^^This was inserted (underline)^^
@@ -107,67 +116,23 @@ Hover it, to see a tooltip.
 - A^T^A
 - ++ctrl+alt+del++
 
-## Icons, Emojis
-
-> Go to [documentation](https://zensical.org/docs/authoring/icons-emojis/)
-
-* :sparkles: `:sparkles:`
-* :rocket: `:rocket:`
-* :tada: `:tada:`
-* :memo: `:memo:`
-* :eyes: `:eyes:`
-
-## Maths
-
-> Go to [documentation](https://zensical.org/docs/authoring/math/)
-
-$$
-\cos x=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}x^{2k}
-$$
-
-!!! warning "Needs configuration"
-    Note that MathJax is included via a `script` tag on this page and is not
-    configured in the generated default configuration to avoid including it
-    in a pages that do not need it. See the documentation for details on how
-    to configure it on all your pages if they are more Maths-heavy than these
-    simple starter pages.
-
-<script id="MathJax-script" src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [["\\(", "\\)"]],
-      displayMath: [["\\[", "\\]"]],
-      processEscapes: true,
-      processEnvironments: true
-    },
-    options: {
-      ignoreHtmlClass: ".*|",
-      processHtmlClass: "arithmatex"
-    }
-  };
-
-  document$.subscribe(() => {
-    MathJax.startup.output.clearCache()
-    MathJax.typesetClear()
-    MathJax.texReset()
-    MathJax.typesetPromise()
-  })
-</script>
-
-## Task Lists
-
-> Go to [documentation](https://zensical.org/docs/authoring/lists/#using-task-lists)
+### Task Lists
 
 * [x] Install Zensical
 * [x] Configure `zensical.toml`
 * [x] Write amazing documentation
 * [ ] Deploy anywhere
 
-## Tooltips
+### Footnotes
 
-> Go to [documentation](https://zensical.org/docs/authoring/tooltips/)
+Here's a sentence with a footnote.[^1]
 
-[Hover me][example]
+Hover it, to see a tooltip.
 
-  [example]: https://example.com "I'm a tooltip!"
+[^1]: This is the footnote.
+
+## Getting Help
+
+- Internal link: [Code Examples — Java](code-examples.md#java-example)
+- External link: [Zensical Documentation](https://zensical.org/docs/)
+- Intentionally broken link (for testing dead link detection): [Broken Example](https://httpbin.org/status/404)
